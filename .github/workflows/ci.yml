@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-verify:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu GCC (Release + ASan/UBSan)
+            os: ubuntu-latest
+            cc: gcc
+            cxx: g++
+          - name: Ubuntu Clang (Release + ASan/UBSan)
+            os: ubuntu-latest
+            cc: clang
+            cxx: clang++
+          - name: macOS AppleClang (Release + ASan/UBSan)
+            os: macos-latest
+            cc: clang
+            cxx: clang++
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Release
+        env:
+          CC: ${{ matrix.cc }}
+          CXX: ${{ matrix.cxx }}
+        run: cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Release
+        run: cmake --build build-release --parallel
+
+      - name: Run Unit Tests (Release)
+        run: ctest --test-dir build-release --output-on-failure
+
+      - name: Microbenchmark & CLI Replay Smoke Test
+        run: |
+          ./build-release/bench_radix --quick
+          ./build-release/kvsim replay --trace traces/swebench_multi_turn.jsonl --policy lease-prefetch --compaction page-aligned --eagle dynamic
+
+      - name: Configure ASan + UBSan
+        env:
+          CC: ${{ matrix.cc }}
+          CXX: ${{ matrix.cxx }}
+        run: cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=RelWithDebInfo -DKVSIM_ENABLE_ASAN=ON
+
+      - name: Build ASan + UBSan
+        run: cmake --build build-asan --parallel
+
+      - name: Run Unit Tests (ASan + UBSan)
+        env:
+          ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: ctest --test-dir build-asan --output-on-failure

@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 468" width="980" height="468">
+  <rect x="1" y="1" width="978" height="466" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="978" height="62" rx="12" fill="#f8fafc"/>
+  <line x1="1" y1="63" x2="979" y2="63" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="26" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">Ablation 3: GRPO Rollout Concurrency &amp; EAGLE-3 Roofline Phase-Transition Crossover</text>
+  <text x="26" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Analytical Roofline Model (H100-SXM5-80GB: 989.5 TFLOPS / 3.35 TB/s, Qwen2.5-Coder-32B Shared 4k Prompt)</text>
+  <rect x="26" y="72" width="928" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="128.4" y1="86.0" x2="152.4" y2="86.0" stroke="#64748b" stroke-width="2.8" stroke-dasharray="5,4"/>
+  <circle cx="140.4" cy="86.0" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="159.4" y="90.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">Standard Decode (K=1)</text>
+  <line x1="341.2" y1="86.0" x2="365.2" y2="86.0" stroke="#7c3aed" stroke-width="2.8"/>
+  <circle cx="353.2" cy="86.0" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="372.2" y="90.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">Static EAGLE-3 (D=5, K=20)</text>
+  <line x1="588.0" y1="86.0" x2="612.0" y2="86.0" stroke="#0284c7" stroke-width="2.8"/>
+  <circle cx="600.0" cy="86.0" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="619.0" y="90.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">Roofline Dynamic EAGLE-3 (kvsim)</text>
+  <text x="72.0" y="122.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">A. Aggregate Rollout Goodput (accepted tok/s)</text>
+  <rect x="72.0" y="134.0" width="390.0" height="272.0" fill="#fcfdff" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="72.0" y1="406.0" x2="462.0" y2="406.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64.0" y="409.8" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748b">0</text>
+  <line x1="72.0" y1="351.6" x2="462.0" y2="351.6" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64.0" y="355.4" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748b">1000</text>
+  <line x1="72.0" y1="297.2" x2="462.0" y2="297.2" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64.0" y="301.0" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748b">2000</text>
+  <line x1="72.0" y1="242.8" x2="462.0" y2="242.8" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64.0" y="246.6" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748b">3000</text>
+  <line x1="72.0" y1="188.4" x2="462.0" y2="188.4" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64.0" y="192.2" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748b">4000</text>
+  <line x1="72.0" y1="134.0" x2="462.0" y2="134.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64.0" y="137.8" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748b">5000</text>
+  <line x1="72.0" y1="406.0" x2="462.0" y2="406.0" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="72.0" y1="134.0" x2="72.0" y2="406.0" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="267.0" y="442.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Concurrent GRPO Rollout Batch Size B (log2 scale)</text>
+  <text x="28.0" y="270.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155" transform="rotate(-90 28.0 270.0)">Output Goodput (tok/s)</text>
+  <text x="72.0" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">1</text>
+  <text x="131.2" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">2</text>
+  <text x="190.5" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">4</text>
+  <text x="249.7" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">8</text>
+  <text x="308.9" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">16</text>
+  <text x="368.1" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">32</text>
+  <text x="427.4" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">64</text>
+  <text x="462.0" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">96</text>
+  <line x1="427.4" y1="134.0" x2="427.4" y2="406.0" stroke="#f43f5e" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="422.4" y="396.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#e11d48">Static Crossover (B=64)</text>
+  <polyline points="72.0,403.8 131.2,401.5 190.5,397.1 249.7,388.2 284.3,379.4 308.9,370.7 343.5,353.3 368.1,336.2 402.8,302.5 427.4,269.5 446.4,237.4 462.0,205.9" fill="none" stroke="#64748b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+  <circle cx="72.0" cy="403.8" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="131.2" cy="401.5" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="190.5" cy="397.1" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="249.7" cy="388.2" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="284.3" cy="379.4" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="308.9" cy="370.7" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="343.5" cy="353.3" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="368.1" cy="336.2" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="402.8" cy="302.5" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="427.4" cy="269.5" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="446.4" cy="237.4" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="462.0" cy="205.9" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <polyline points="72.0,397.2 131.2,388.6 190.5,371.2 249.7,337.0 284.3,303.7 308.9,289.5 343.5,283.3 368.1,279.9 402.8,276.4 427.4,274.6 446.4,273.4 462.0,272.7" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72.0" cy="397.2" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="131.2" cy="388.6" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="190.5" cy="371.2" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="249.7" cy="337.0" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="284.3" cy="303.7" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="308.9" cy="289.5" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="343.5" cy="283.3" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="368.1" cy="279.9" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="402.8" cy="276.4" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="427.4" cy="274.6" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="446.4" cy="273.4" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="462.0" cy="272.7" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <polygon points="72.0,406.0 72.0,397.2 131.2,388.6 190.5,371.2 249.7,337.0 284.3,303.7 308.9,289.5 343.5,244.7 368.1,239.0 402.8,173.5 427.4,167.8 446.4,164.2 462.0,161.8 462.0,406.0" fill="#0284c7" fill-opacity="0.08"/>
+  <polyline points="72.0,397.2 131.2,388.6 190.5,371.2 249.7,337.0 284.3,303.7 308.9,289.5 343.5,244.7 368.1,239.0 402.8,173.5 427.4,167.8 446.4,164.2 462.0,161.8" fill="none" stroke="#0284c7" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="72.0" cy="397.2" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="131.2" cy="388.6" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="190.5" cy="371.2" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="249.7" cy="337.0" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="284.3" cy="303.7" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="308.9" cy="289.5" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="343.5" cy="244.7" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="368.1" cy="239.0" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="402.8" cy="173.5" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="427.4" cy="167.8" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="446.4" cy="164.2" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="462.0" cy="161.8" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <rect x="84.0" y="150.0" width="295.0" height="22" rx="5" fill="#f0f9ff" stroke="#0284c7" stroke-width="1"/>
+  <text x="92.0" y="164.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0369a1">B=1: 3.94x speedup | B=96: 4489 vs 2451 tok/s</text>
+  <text x="548.0" y="122.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">B. Per-Token Latency (P95 TPOT, Lower is Better)</text>
+  <rect x="548.0" y="134.0" width="396.0" height="272.0" fill="#fcfdff" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="548.0" y1="406.0" x2="944.0" y2="406.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="540.0" y="409.8" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748b">0</text>
+  <line x1="548.0" y1="338.0" x2="944.0" y2="338.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="540.0" y="341.8" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748b">11</text>
+  <line x1="548.0" y1="270.0" x2="944.0" y2="270.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="540.0" y="273.8" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748b">22</text>
+  <line x1="548.0" y1="202.0" x2="944.0" y2="202.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="540.0" y="205.8" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748b">34</text>
+  <line x1="548.0" y1="134.0" x2="944.0" y2="134.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="540.0" y="137.8" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748b">45</text>
+  <line x1="548.0" y1="406.0" x2="944.0" y2="406.0" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="548.0" y1="134.0" x2="548.0" y2="406.0" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="746.0" y="442.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Concurrent GRPO Rollout Batch Size B (log2 scale)</text>
+  <text x="504.0" y="270.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155" transform="rotate(-90 504.0 270.0)">P95 TPOT (ms / token)</text>
+  <text x="548.0" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">1</text>
+  <text x="608.1" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">2</text>
+  <text x="668.3" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">4</text>
+  <text x="728.4" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">8</text>
+  <text x="788.5" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">16</text>
+  <text x="848.7" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">32</text>
+  <text x="908.8" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">64</text>
+  <text x="944.0" y="423.0" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#475569">96</text>
+  <polyline points="548.0,262.8 608.1,262.7 668.3,262.6 728.4,262.5 763.6,262.3 788.5,262.1 823.7,261.8 848.7,261.4 883.9,260.7 908.8,260.0 928.2,259.3 944.0,258.6" fill="none" stroke="#64748b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+  <circle cx="548.0" cy="262.8" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="608.1" cy="262.7" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="668.3" cy="262.6" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="728.4" cy="262.5" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="763.6" cy="262.3" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="788.5" cy="262.1" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="823.7" cy="261.8" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="848.7" cy="261.4" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="883.9" cy="260.7" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="908.8" cy="260.0" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="928.2" cy="259.3" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="944.0" cy="258.6" r="3.8" fill="#64748b" stroke="#ffffff" stroke-width="1.4"/>
+  <polyline points="548.0,373.1 608.1,373.0 668.3,373.0 728.4,372.8 763.6,372.7 788.5,368.5 823.7,349.9 848.7,331.3 883.9,294.1 908.8,256.9 928.2,219.7 944.0,182.5" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="548.0" cy="373.1" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="608.1" cy="373.0" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="668.3" cy="373.0" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="728.4" cy="372.8" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="763.6" cy="372.7" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="788.5" cy="368.5" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="823.7" cy="349.9" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="848.7" cy="331.3" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="883.9" cy="294.1" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="908.8" cy="256.9" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="928.2" cy="219.7" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="944.0" cy="182.5" r="3.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
+  <polyline points="548.0,373.1 608.1,373.0 668.3,373.0 728.4,372.8 763.6,372.7 788.5,368.5 823.7,363.1 848.7,349.7 883.9,345.8 908.8,326.5 928.2,307.2 944.0,287.9" fill="none" stroke="#0284c7" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="548.0" cy="373.1" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="608.1" cy="373.0" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="668.3" cy="373.0" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="728.4" cy="372.8" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="763.6" cy="372.7" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="788.5" cy="368.5" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="823.7" cy="363.1" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="848.7" cy="349.7" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="883.9" cy="345.8" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="908.8" cy="326.5" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="928.2" cy="307.2" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="944.0" cy="287.9" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+  <rect x="562.0" y="150.0" width="381.8" height="22" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+  <text x="570.0" y="164.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#047857">Tree Backoff K: 20-&gt;12-&gt;7 caps TPOT at 19.5 ms (vs 37.0 ms)</text>
+</svg>
